@@ -2,7 +2,7 @@
 // an arm model per Yard user. A skin is a preset the client paints, or an
 // uploaded Minecraft-format PNG stored once per distinct image.
 //
-// Guests (signed out) are known by Yard's guest id (X-Yard-Guest-Id; the
+// Guests (signed out) are known by Yard's guest id (Yard-Guest-Id; the
 // page asks for one at __yard/auth/guest) and their profiles are stored the
 // same way, under "guest:<id>". They start as GuestNNN with a preset and
 // can't upload skins.
@@ -53,9 +53,9 @@ export async function forgetGuestProfile(env, guestId) {
 // png holding the base64 of a 64×64 PNG (guests: presets only). With no
 // identity at all, 401: the page should get a guest id and ask again.
 export async function profileApi(request, env) {
-  const userId = request.headers.get("X-Yard-User-Id") ?? "";
-  const email = request.headers.get("X-Yard-Email") ?? "";
-  const guestId = userId ? "" : request.headers.get("X-Yard-Guest-Id") ?? "";
+  const userId = request.headers.get("Yard-User-Id") ?? "";
+  const email = request.headers.get("Yard-Email") ?? "";
+  const guestId = userId ? "" : request.headers.get("Yard-Guest-Id") ?? "";
   const key = profileKey(userId, guestId);
   if (!key) return Response.json({ error: "Sign in, or play as a guest.", guest: "__yard/auth/guest" }, { status: 401 });
 

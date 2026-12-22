@@ -123,7 +123,7 @@ what a broken block was), so keep those free of browser APIs.
 
 The play service is `public`: anyone can join. A signed-out player is a
 guest: the page asks Yard for a guest id (`POST __yard/auth/guest`) and every
-request, the room's WebSocket included, then carries `X-Yard-Guest-Id`.
+request, the room's WebSocket included, then carries `Yard-Guest-Id`.
 Profiles (`env.DB`, `server/profiles.js`) and inventories are keyed by the
 user id, or `guest:<id>`; guests start as GuestNNN and use preset skins only.
 When a guest signs in, the room moves their inventory to the user and tells

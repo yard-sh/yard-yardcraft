@@ -41,12 +41,12 @@ export class World {
 
     await renewIfDue(this);
     const world = await worldRecord(this);
-    const userId = request.headers.get("X-Yard-User-Id") ?? "";
-    const email = request.headers.get("X-Yard-Email") ?? "";
+    const userId = request.headers.get("Yard-User-Id") ?? "";
+    const email = request.headers.get("Yard-Email") ?? "";
     const id = crypto.randomUUID().slice(0, 8);
     // Signed out: a guest, known by Yard's guest id for their browser (or,
     // without one, just this connection).
-    const guestId = request.headers.get("X-Yard-Guest-Id") ?? "";
+    const guestId = request.headers.get("Yard-Guest-Id") ?? "";
     const guest = userId ? "" : guestId || id;
     // A guest who has signed in: their inventory here becomes the user's,
     // and the page is told to forget the guest id.
@@ -66,8 +66,8 @@ export class World {
       ...profile,
       color: colorFor(userId || guest),
       // Members of the team that owns the project: Yard's edge sends
-      // X-Yard-Entitlement: team for them, and clients can't forge it.
-      admin: request.headers.get("X-Yard-Entitlement") === "team",
+      // Yard-Entitlement: team for them, and clients can't forge it.
+      admin: request.headers.get("Yard-Entitlement") === "team",
       p: [SX / 2, SY, SZ / 2],
       ry: 0,
       rx: 0,
